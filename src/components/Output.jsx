@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function Output({ original, result, onReset }) {
+export default function Output({ original, result, onRegenerate, onClear, onReset }) {
   const [copied, setCopied] = useState(false)
   const tokens = Math.ceil(result.length / 4)
 
@@ -9,7 +9,6 @@ export default function Output({ original, result, onReset }) {
       setCopied(true)
       setTimeout(() => setCopied(false), 2500)
     }).catch(() => {
-      // fallback for browsers that block clipboard
       const ta = document.createElement('textarea')
       ta.value = result
       document.body.appendChild(ta)
@@ -23,7 +22,8 @@ export default function Output({ original, result, onReset }) {
 
   return (
     <div className="output-wrap">
-      {/* Before / After */}
+
+      {/* Before / After compare */}
       <div className="compare-grid">
         <div className="panel panel-before">
           <div className="panel-head"><span>What you typed</span></div>
@@ -60,6 +60,7 @@ export default function Output({ original, result, onReset }) {
         <div className="term-body">{result}</div>
       </div>
 
+      {/* Footer actions */}
       <div className="out-footer">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <span style={{ fontSize: 12, color: 'var(--tx3)' }}>Prompt ready</span>
@@ -69,18 +70,21 @@ export default function Output({ original, result, onReset }) {
           <button className={`out-btn${copied ? ' copied' : ''}`} onClick={copy}>
             {copied ? '✓ Copied' : 'Copy Prompt'}
           </button>
-          <button className="out-btn primary" onClick={onReset}>+ New Prompt</button>
+          <button className="out-btn" onClick={onClear}>
+            Dismiss
+          </button>
+          <button className="out-btn primary" onClick={onRegenerate}>
+            ↺ Regenerate
+          </button>
         </div>
       </div>
 
       <div className="ok-note">
         <strong>✓ AI-optimized.</strong> Your casual words have been rewritten into a
         structured prompt. Paste into Claude, ChatGPT, Copilot, or Midjourney.
+        Edit your input above and click <strong style={{ color:'var(--c1)' }}>↺ Regenerate</strong> anytime.
       </div>
 
-      <div className="new-wrap">
-        <button className="new-btn" onClick={onReset}>← Start over</button>
-      </div>
     </div>
   )
 }

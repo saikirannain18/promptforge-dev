@@ -3,14 +3,14 @@ export const RULES = [
     id: 'no-change',
     label: "Don't change existing code",
     desc: "Only add/modify what's asked. Leave everything else as-is.",
-    defaultChecked: true,
+    defaultChecked: false,
     placeholder: "e.g. don't touch the auth module or the API layer",
   },
   {
     id: 'no-break',
     label: "Don't break working features",
     desc: "New changes must not affect anything that already works.",
-    defaultChecked: true,
+    defaultChecked: false,
     placeholder: "e.g. the payment flow and login must keep working",
   },
   {
@@ -31,14 +31,14 @@ export const RULES = [
     id: 'no-assume',
     label: "Don't assume or invent things",
     desc: "If something is unclear, say so. Don't fill gaps with guesses.",
-    defaultChecked: true,
+    defaultChecked: false,
     placeholder: "",
   },
   {
     id: 'complete',
     label: "Give the complete output",
     desc: "No placeholders, no 'add rest yourself', no stopping halfway.",
-    defaultChecked: true,
+    defaultChecked: false,
     placeholder: "",
   },
   {
